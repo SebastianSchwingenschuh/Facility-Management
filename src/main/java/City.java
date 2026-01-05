@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class City implements Comparable<City>{
     private String name;
     private int zipCode;
@@ -25,6 +27,24 @@ public class City implements Comparable<City>{
 
     @Override
     public int compareTo(City o) {
-        return 0;
+        return Integer.compare(this.getZipCode(), o.getZipCode());
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        City city = (City) o;
+        return zipCode == city.zipCode;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(zipCode);
+    }
+
+    @Override
+    public String toString() {
+        //"4020 Linz", linz.toString()
+        return String.format("%d %s", zipCode, name);
     }
 }
