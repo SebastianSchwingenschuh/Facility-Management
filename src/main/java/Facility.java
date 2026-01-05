@@ -1,4 +1,6 @@
-public class Facility implements Comparable<Facility>{
+import java.util.Objects;
+
+public abstract class Facility implements Comparable<Facility>{
     private City city;
     private String name;
     private String street;
@@ -44,7 +46,32 @@ public class Facility implements Comparable<Facility>{
     }
 
     @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Facility facility = (Facility) o;
+        return houseNumber == facility.houseNumber && Objects.equals(street, facility.street);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(street, houseNumber);
+    }
+
+    @Override
     public int compareTo(Facility o) {
-        return 0;
+        int result = this.city.compareTo(o.getCity());
+        if(result == 0){
+            result = this.street.compareTo(o.getStreet());
+            if(result == 0){
+                result = Integer.compare(this.houseNumber, o.getHouseNumber());
+            }
+        }
+        return result;
+    }
+
+    @Override
+    public String toString() {
+
+        return String.format("%s (%s %d, %d %s)", this.getName(), this.getStreet(), this.getHouseNumber(), this.getCity().getZipCode(), this.getCity().getName());
     }
 }
