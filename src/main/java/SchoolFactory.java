@@ -10,7 +10,7 @@ public class SchoolFactory implements FacilityFactory {
         int houseNumber = Integer.parseInt(parts[4]);
         int zipCode = Integer.parseInt(parts[5]);
         String cityName = parts[6];
-        City city = new City(zipCode, cityName);
+        City city = FacilityRepository.getInstance().createCityIfNotExists(zipCode, cityName);
         String schoolType = parts[1];
 
         return new School(name, city, street, houseNumber, schoolType);

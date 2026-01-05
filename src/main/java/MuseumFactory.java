@@ -11,7 +11,7 @@ public class MuseumFactory implements FacilityFactory{
         int houseNumber = Integer.parseInt(parts[2]);
         int zipCode = Integer.parseInt(parts[3]);
         String cityName = parts[4];
-        City city = new City(zipCode, cityName);
+        City city = FacilityRepository.getInstance().createCityIfNotExists(zipCode, cityName);
 
 
         Museum newMuseum = new Museum(name, city, street, houseNumber);
